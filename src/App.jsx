@@ -53,7 +53,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <p className="app-header__title">Knowledge Graph</p>
+        <p className="app-header__title">contacts</p>
         <SearchForm onSubmit={handleSearch} loading={loading} />
       </header>
 
