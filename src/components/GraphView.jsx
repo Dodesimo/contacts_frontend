@@ -76,10 +76,19 @@ function centerPan(viewportWidth, viewportHeight, layoutWidth, layoutHeight) {
   }
 }
 
+function panToNode(viewportWidth, viewportHeight, node) {
+  return {
+    x: viewportWidth / 2 - node.x,
+    y: viewportHeight / 2 - node.y,
+  }
+}
+
 export default function GraphView({
   graphData,
   selectedNode,
   hoveredNode,
+  centerNodeId,
+  centerToken,
   onNodeClick,
   onNodeHover,
   onBackgroundClick,
@@ -120,6 +129,18 @@ export default function GraphView({
       ),
     )
   }, [layout])
+
+  useLayoutEffect(() => {
+    if (!centerNodeId || centerToken == null || !layout || !viewportRef.current) {
+      return
+    }
+    const node = layout.nodes.find((n) => n.id === centerNodeId)
+    if (!node) return
+    const viewport = viewportRef.current
+    setPan(
+      panToNode(viewport.clientWidth, viewport.clientHeight, node),
+    )
+  }, [centerNodeId, centerToken, layout])
 
   const handlePointerDown = useCallback((event) => {
     if (event.button !== 0) return

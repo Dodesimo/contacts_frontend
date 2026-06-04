@@ -16,12 +16,15 @@ function App() {
   const [error, setError] = useState(null)
   const [selectedNode, setSelectedNode] = useState(null)
   const [hoveredNode, setHoveredNode] = useState(null)
+  const [centerNodeId, setCenterNodeId] = useState(null)
+  const [centerToken, setCenterToken] = useState(0)
 
   async function handleSearch(params) {
     setLoading(true)
     setError(null)
     setSelectedNode(null)
     setHoveredNode(null)
+    setCenterNodeId(null)
 
     try {
       const response = await searchGraph(params)
@@ -39,6 +42,12 @@ function App() {
   function handleSelectNode(nodeId) {
     const node = graphData?.nodes?.find((n) => n.id === nodeId)
     if (node) setSelectedNode(node)
+  }
+
+  function handleStackTraceSelect(nodeId) {
+    handleSelectNode(nodeId)
+    setCenterNodeId(nodeId)
+    setCenterToken((token) => token + 1)
   }
 
   return (
@@ -59,7 +68,7 @@ function App() {
           graphData={graphData}
           meta={meta}
           selectedNodeId={selectedNode?.id}
-          onSelectNode={handleSelectNode}
+          onSelectNode={handleStackTraceSelect}
         />
 
         <div className="app-graph-area">
@@ -70,6 +79,8 @@ function App() {
                   graphData={graphData}
                   selectedNode={selectedNode}
                   hoveredNode={hoveredNode}
+                  centerNodeId={centerNodeId}
+                  centerToken={centerToken}
                   onNodeClick={setSelectedNode}
                   onNodeHover={setHoveredNode}
                   onBackgroundClick={() => setSelectedNode(null)}
